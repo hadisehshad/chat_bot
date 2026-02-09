@@ -7,3 +7,7 @@ class ChatConsumer(WebsocketConsumer):
 
     def receive(self, text_data):
         print(text_data)
+
+    def disconnect(self, code):
+        print(code)
+        print('Disconnect or stopped connection')
