@@ -4,6 +4,7 @@ from django.views import View
 
 class Main(View):
     def get(self, request):
+        request.session['get_me_from_the_consumer'] = 'this is python'
         return render(request, 'chat/main.html')
 
 
