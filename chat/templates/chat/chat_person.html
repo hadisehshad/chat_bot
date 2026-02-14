@@ -297,6 +297,7 @@
             <p style="overflow-wrap: anywhere;">Message from the other</p>
         </div>
     </section>
+</main>    
 
     <footer>
         <textarea name="text" oninput="this.style.height = ''; this.style.height = this.scrollHeight +'px'"
@@ -308,9 +309,26 @@
         const url = 'ws://localhost:8000/websocket/';
         const chat_websocket = new WebSocket(url);
 
+        
+        const messages_area = document.getElementById("messages-area");
+        const text_area = document.getElementById("the-message-to-send");
         const send_button = document.getElementById("send-message-button");
         send_button.addEventListener('click', function () {
-            chat_websocket.send(' {"type" : "message", "message" : "hi"}');
+            chat_websocket.send(` {"type" : "newmessage", "message" : "${text_area.value}"}`);
+            messages_area.insertAdjacentHTML('beforeend', `<section class="to">
+        <div class="details">
+            <p>2024-01-30</p>
+            <div class="status">
+                <div></div>
+                <div></div>
+            </div>
+            <p>10:55:02</p>
+        </div>
+        <div class="message">
+            <p style="overflow-wrap: anywhere;">${text_area.value}</p>
+        </div>
+    </section>`);
+            text_area.value = "";
         });
 
 

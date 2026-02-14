@@ -1,10 +1,18 @@
 from django.shortcuts import render
 from django.views import View
-
+from channels.layers import get_channel_layer
+from asgiref.sync import async_to_sync
 
 class Main(View):
     def get(self, request):
-        request.session['get_me_from_the_consumer'] = 'this is python'
+
+        data = {
+            'type': 'receiver_function',
+            'message': 'This is chat course by django',
+        }
+        channel_layer = get_channel_layer()
+        async_to_sync(channel_layer.group_send)('django_group', data)
+
         return render(request, 'chat/main.html')
 
 
