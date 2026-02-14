@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.views import View
 from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
@@ -28,6 +28,8 @@ class Register(View):
         return render(request, 'chat/register.html')
 
     def post(self, request):
+
+        context = {}
         data = request.POST.dict()
         first_name = data.get('first_name')
         last_name = data.get('last_name')
@@ -35,17 +37,22 @@ class Register(View):
         email = data.get('email')
         password = data.get('password')
 
-        new_user = User()
-        new_user.first_name = first_name
-        new_user.last_name = last_name
-        new_user.username = username
-        new_user.email = email
-        new_user.set_password(password)
-        new_user.save()
+        try:
+            new_user = User()
+            new_user.first_name = first_name
+            new_user.last_name = last_name
+            new_user.username = username
+            new_user.email = email
+            new_user.set_password(password)
+            new_user.save()
+            user = authenticate(request=request, username=username, password=password)
+            if user != None:
+                login(request=request, user=user)
+                redirect('home')
+        except:
+            context.update({'error': 'the data is wrong'})
 
-        user = authenticate(request=request, username=username, password=password)
-
-        return render(request, 'chat/register.html')
+        return render(request, 'chat/register.html', context=context)
 
 
 class Logout(View):
