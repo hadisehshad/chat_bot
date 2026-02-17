@@ -23,18 +23,33 @@ class Login(View):
         return render(request, 'chat/login.html')
 
     def post(self, request):
-        data = request.POST.dict()
-        username = data.get('username')
-        password = data.get('password')
-        user = authenticate(request=request, username=username, password=password)
-        if user != None:
-            login(request=request, user=user)
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        if not username or not password:
+            return render(request, 'chat/login.html',
+                          {'error': 'fields required'})
+
+        user = authenticate(request, username=username, password=password)
+
+        if user:
+            login(request, user)
             return redirect('home')
 
-        context = {'error', 'somethings went wrong'}
-        return render(request, 'chat/login.html', context=context)
+        return render(request, 'chat/login.html',
+                      {'error': 'invalid credentials'})
 
-
+    # def post(self, request):
+    #     data = request.POST.dict()
+    #     username = data.get('username')
+    #     password = data.get('password')
+    #     user = authenticate(request=request, username=username, password=password)
+    #     if user != None:
+    #         login(request=request, user=user)
+    #         return redirect('home')
+    #
+    #     context = {'error': 'somethings went wrong'}
+    #     return render(request, 'chat/login.html', context=context)
 
 
 class Register(View):
@@ -71,8 +86,8 @@ class Register(View):
 
 class Logout(View):
     def get(self, request):
-        pass
-        # run operators
+        logout(request)
+        return redirect('main')
 
 
 class Home(View):
