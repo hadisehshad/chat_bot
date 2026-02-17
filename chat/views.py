@@ -22,6 +22,20 @@ class Login(View):
     def get(self, request):
         return render(request, 'chat/login.html')
 
+    def post(self, request):
+        data = request.POST.dict()
+        username = data.get('username')
+        password = data.get('password')
+        user = authenticate(request=request, username=username, password=password)
+        if user != None:
+            login(request=request, user=user)
+            return redirect('home')
+
+        context = {'error', 'somethings went wrong'}
+        return render(request, 'chat/login.html', context=context)
+
+
+
 
 class Register(View):
     def get(self, request):
@@ -48,7 +62,7 @@ class Register(View):
             user = authenticate(request=request, username=username, password=password)
             if user != None:
                 login(request=request, user=user)
-                redirect('home')
+                return redirect('home')
         except:
             context.update({'error': 'the data is wrong'})
 
