@@ -8,12 +8,10 @@ from django.contrib.auth.models import User
 
 class Main(View):
     def get(self, request):
-        data = {
-            'type': 'receiver_function',
-            'message': 'This is chat course by django',
-        }
-        channel_layer = get_channel_layer()
-        async_to_sync(channel_layer.group_send)('django_group', data)
+
+        if request.user.is_authenticated:
+            return redirect('home')
+        # print(dir(request.user))
 
         return render(request, 'chat/main.html')
 
@@ -92,7 +90,10 @@ class Logout(View):
 
 class Home(View):
     def get(self, request):
-        return render(request, 'chat/home.html')
+        if request.user.is_authenticated:
+            return render(request, 'chat/home.html')
+
+        return redirect('main')
 
 
 class ChatPerson(View):
