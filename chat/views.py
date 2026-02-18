@@ -1,3 +1,5 @@
+from lib2to3.fixes.fix_input import context
+
 from django.shortcuts import render, redirect
 from django.views import View
 from channels.layers import get_channel_layer
@@ -91,7 +93,13 @@ class Logout(View):
 class Home(View):
     def get(self, request):
         if request.user.is_authenticated:
-            return render(request, 'chat/home.html')
+
+            users = User.objects.all()
+            context = {
+                'user': request.user,
+                'users': users,
+            }
+            return render(request, 'chat/home.html', context=context)
 
         return redirect('main')
 
