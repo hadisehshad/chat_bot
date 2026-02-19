@@ -107,7 +107,7 @@ class Home(View):
 class ChatPerson(View):
     def get(self, request, id):
 
-        person = User.objects.get(pk=id)
+        person = User.objects.get(id=id)
         me = request.user
 
         context = {
