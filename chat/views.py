@@ -105,5 +105,14 @@ class Home(View):
 
 
 class ChatPerson(View):
-    def get(self, request):
-        return render(request, 'chat/chat_person.html')
+    def get(self, request, id):
+
+        person = User.objects.get(pk=id)
+        me = request.user
+
+        context = {
+            "person": person,
+            "me": me,
+        }
+
+        return render(request, 'chat/chat_person.html', context=context)
