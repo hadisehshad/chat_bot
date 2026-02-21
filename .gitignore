@@ -4,3 +4,4 @@ venv/
 pycache/
 *.pyc
 .env
+db.sqlite3
