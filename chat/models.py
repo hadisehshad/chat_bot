@@ -15,3 +15,9 @@ class Message(models.Model):
 
     class Meta:
         ordering = ['created_at']
+
+
+class UserChannel(models.Model):
+    user = models.ForeignKey(User, on_delete=models.PROTECT, default=None)
+    channel_name = models.TextField()
+

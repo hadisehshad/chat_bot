@@ -1,14 +1,24 @@
 from channels.generic.websocket import WebsocketConsumer
 from asgiref.sync import async_to_sync
 import json
-from .models import Message
+from .models import Message, UserChannel
 from django.contrib.auth.models import User
 
 
 class ChatConsumer(WebsocketConsumer):
     def connect(self):
         self.accept()
-        print(self.channel_name)
+
+        try:
+            user_channel = UserChannel.objects.get(user=self.scope.get('user'))
+            user_channel.channel_name = self.channel_name
+            user_channel.save()
+
+        except:
+            user_channel = UserChannel()
+            user_channel.user = self.scope.get('user')
+            user_channel.channel_name = self.channel_name
+            user_channel.save()
 
         self.person_id = self.scope.get('url_route').get('kwargs').get('id')
 
