@@ -6,11 +6,13 @@ from channels.layers import get_channel_layer
 from asgiref.sync import async_to_sync
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from twisted.conch.ssh.connection import messages
+from .models import *
+from django.db.models import Q
 
 
 class Main(View):
     def get(self, request):
-
         if request.user.is_authenticated:
             return redirect('home')
         # print(dir(request.user))
@@ -93,7 +95,6 @@ class Logout(View):
 class Home(View):
     def get(self, request):
         if request.user.is_authenticated:
-
             users = User.objects.all()
             context = {
                 'user': request.user,
@@ -106,13 +107,15 @@ class Home(View):
 
 class ChatPerson(View):
     def get(self, request, id):
-
         person = User.objects.get(id=id)
         me = request.user
+
+        messages = Message.objects.filter(Q(from_who=me, to_who=person) | Q(to_who=me, from_who=person))
 
         context = {
             "person": person,
             "me": me,
+            'messages': messages,
         }
 
         return render(request, 'chat/chat_person.html', context=context)

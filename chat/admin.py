@@ -5,7 +5,7 @@ from . models import Message, UserChannel
 
 @admin.register(Message)
 class MessageAdmin(admin.ModelAdmin):
-    list_display = ('from_how', 'to_how', 'message', 'created_at', 'has_been_seen')
+    list_display = ('from_who', 'to_who', 'message', 'created_at', 'has_been_seen')
 
 @admin.register(UserChannel)
 class UserChannelAdmin(admin.ModelAdmin):

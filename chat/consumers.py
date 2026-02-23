@@ -28,8 +28,8 @@ class ChatConsumer(WebsocketConsumer):
         other_user = User.objects.get(id=self.person_id)
 
         new_message = Message()
-        new_message.from_how = self.scope.get('user')
-        new_message.to_how = User.objects.get(id=self.person_id)
+        new_message.from_who = self.scope.get('user')
+        new_message.to_who = User.objects.get(id=self.person_id)
         new_message.message = text_data.get('message')
         new_message.has_been_seen = False
         new_message.save()
