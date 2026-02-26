@@ -41,18 +41,6 @@ class Login(View):
         return render(request, 'chat/login.html',
                       {'error': 'invalid credentials'})
 
-    # def post(self, request):
-    #     data = request.POST.dict()
-    #     username = data.get('username')
-    #     password = data.get('password')
-    #     user = authenticate(request=request, username=username, password=password)
-    #     if user != None:
-    #         login(request=request, user=user)
-    #         return redirect('home')
-    #
-    #     context = {'error': 'somethings went wrong'}
-    #     return render(request, 'chat/login.html', context=context)
-
 
 class Register(View):
     def get(self, request):
@@ -111,6 +99,23 @@ class ChatPerson(View):
         me = request.user
 
         messages = Message.objects.filter(Q(from_who=me, to_who=person) | Q(to_who=me, from_who=person))
+        user_channel_name = UserChannel.objects.get(user=person)
+
+        data = {
+            'type': 'receiver_function',
+            'type_of_data': 'the_message_have_been_seen_from_the_other',
+        }
+
+        channel_layer = get_channel_layer()
+        async_to_sync(channel_layer.send)(
+            user_channel_name.channel_name,
+            data
+        )
+        Message.objects.filter(
+            from_who=person,
+            to_who=me,
+            has_been_seen=False
+        ).update(has_been_seen=True)
 
         context = {
             "person": person,

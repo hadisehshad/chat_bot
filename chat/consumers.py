@@ -101,19 +101,6 @@ class ChatConsumer(WebsocketConsumer):
             except UserChannel.DoesNotExist:
                 pass
 
-
-        # elif text_data.get('type') == "i_have_seen_the_messages":
-        #     try:
-        #         user_channel_name = UserChannel.objects.get(user=other_user)
-        #         data = {
-        #             'type': 'receiver_function',
-        #             'type_of_data': 'the_message_has_been_seen_from_the_other',
-        #         }
-        #         async_to_sync(self.channel_layer.send)(user_channel_name.channel_name, data)
-        #
-        #     except:
-        #         pass
-
     def receiver_function(self, the_data_that_will_come_from_layer):
         data = json.dumps(the_data_that_will_come_from_layer)
         self.send(data)
