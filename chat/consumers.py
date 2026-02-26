@@ -90,7 +90,7 @@ class ChatConsumer(WebsocketConsumer):
 
                 data = {
                     'type': 'receiver_function',
-                    'type_of_data': 'the_message_has_been_seen_from_the_other',
+                    'type_of_data': 'the_message_have_been_seen_from_the_other',
                 }
 
                 async_to_sync(self.channel_layer.send)(

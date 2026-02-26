@@ -280,10 +280,17 @@
             <section class="to">
                 <div class="details">
                     <p>{{ message.created_at.date }}</p>
-                    <div class="status">
-                        <div></div>
-                        <div></div>
-                    </div>
+                    {% if message.has_been_seen %}
+                        <div class="status seen">
+                            <div></div>
+                            <div></div>
+                        </div>
+                    {% else %}
+                        <div class="status">
+                            <div></div>
+                            <div></div>
+                        </div>
+                    {% endif %}
                     <p>{{ message.created_at.time }}</p>
                 </div>
                 <div class="message">
@@ -367,7 +374,7 @@
             chat_websocket.send(JSON.stringify({
                 "type": "i_have_seen_the_messages"
             }));
-        } else if (received_data.type_of_data == "the_message_has_been_seen_from_the_other") {
+        } else if (received_data.type_of_data == "the_message_have_been_seen_from_the_other") {
             const my_messages = document.getElementsByClassName("status")
             for (let i = 0; my_messages.length > i; i++) {
                 my_messages[i].classList.add('seen')
